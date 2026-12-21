@@ -31,6 +31,7 @@ jobs:
     with:
       regression-data-repo: tardis-sn/stardis-regression-data
       allow_lfs_pull: ${{ github.ref == 'refs/heads/main' || contains(github.event.pull_request.labels.*.name, 'git-lfs-pull') }}
+      save-on-pull-request: true
 
   atom-data-cache:
     uses: atharva-2001/github_action_setup_lfs/.github/workflows/lfs-cache.yml@tardis-actions-consolidation
@@ -38,6 +39,7 @@ jobs:
       atom-data-sparse: true
       regression-data-repo: tardis-sn/tardis-regression-data
       allow_lfs_pull: true
+      save-on-pull-request: true
 
   build:
     needs: [lfs-cache, atom-data-cache]
