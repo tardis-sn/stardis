@@ -1,0 +1,14 @@
+name: codespell
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  codespell:
+    uses: tardis-sn/tardis-actions/.github/workflows/codespell.yml@main

@@ -27,17 +27,19 @@ defaults:
 
 jobs:
   lfs-cache:
-    uses: ./.github/workflows/lfs-cache.yml
+    uses: tardis-sn/tardis-actions/.github/workflows/lfs-cache.yml@main
     with:
       regression-data-repo: tardis-sn/stardis-regression-data
       allow_lfs_pull: ${{ github.ref == 'refs/heads/main' || contains(github.event.pull_request.labels.*.name, 'git-lfs-pull') }}
+      save-on-pull-request: true
 
   atom-data-cache:
-    uses: ./.github/workflows/lfs-cache.yml
+    uses: tardis-sn/tardis-actions/.github/workflows/lfs-cache.yml@main
     with:
       atom-data-sparse: true
       regression-data-repo: tardis-sn/tardis-regression-data
       allow_lfs_pull: true
+      save-on-pull-request: true
 
   build:
     needs: [lfs-cache, atom-data-cache]
@@ -59,11 +61,15 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Setup LFS
-        uses: ./.github/actions/setup_lfs
+        uses: tardis-sn/tardis-actions/setup-lfs@main
+        with:
+          regression-data-repo: tardis-sn/stardis-regression-data
     
       - name: Setup STARDIS
-        uses: ./.github/actions/setup_env
+        uses: tardis-sn/tardis-actions/setup-env@main
         with:
+          lock-file-url-prefix: https://raw.githubusercontent.com/tardis-sn/stardis/main
+          environment-name: stardis
           os-label: ${{ matrix.label }}
 
       - name: Install TARDIS
@@ -77,7 +83,7 @@ jobs:
           pip install -e .[test]
 
       - name: Setup atom data
-        uses: ./.github/actions/setup_lfs
+        uses: tardis-sn/tardis-actions/setup-lfs@main
         with:
           atom-data-sparse: true
           regression-data-repo: tardis-sn/tardis-regression-data
