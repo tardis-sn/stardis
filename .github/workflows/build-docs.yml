@@ -32,7 +32,7 @@ defaults:
 
 jobs:
   check-for-changes:
-    uses: atharva-2001/github_action_setup_lfs/.github/workflows/docs-check-for-changes.yml@tardis-actions-consolidation
+    uses: tardis-sn/tardis-actions/.github/workflows/docs-check-for-changes.yml@main
 
   build-sphinx-html:
     if: (github.repository == 'tardis-sn/stardis' && (github.head_ref || github.ref_name) == 'main') || github.repository_owner != 'tardis-sn'
@@ -52,7 +52,7 @@ jobs:
         if: github.event_name == 'pull_request'
         
       - name: Setup environment
-        uses: atharva-2001/github_action_setup_lfs/setup-env@tardis-actions-consolidation
+        uses: tardis-sn/tardis-actions/setup-env@main
         with:
           lock-file-url-prefix: https://raw.githubusercontent.com/tardis-sn/stardis/main
           environment-name: stardis

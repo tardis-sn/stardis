@@ -36,7 +36,7 @@ jobs:
   zenodo:
     needs: check
     if: github.event_name == 'workflow_dispatch' || needs.check.outputs.changed == 'true'
-    uses: atharva-2001/github_action_setup_lfs/.github/workflows/zenodo.yml@tardis-actions-consolidation
+    uses: tardis-sn/tardis-actions/.github/workflows/zenodo.yml@main
     with:
       notebook: stardis_gather_data.ipynb
     secrets: inherit
