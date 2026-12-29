@@ -6,6 +6,8 @@ import logging
 
 from astropy import units as u, constants as const
 
+from tardis.configuration.sorting_globals import SORTING_ALGORITHM
+
 from stardis.radiation_field.opacities.opacities_solvers.broadening import (
     calculate_broadening,
     calculate_molecule_broadening,
@@ -392,16 +394,20 @@ def calc_alpha_line_at_nu(
     tracing_nu_min = tracing_nus.min().to_value("Hz")
     tracing_nu_max = tracing_nus.max().to_value("Hz")
 
-    lines_sorted = lines.sort_values("nu")
+    lines_sorted = lines.sort_values("nu", kind=SORTING_ALGORITHM)
     lines_sorted_in_range = lines_sorted[
         lines_sorted.nu.between(tracing_nu_min, tracing_nu_max)
     ]
     line_nus = lines_sorted_in_range.nu.to_numpy()
 
     if use_vald:
-        alphas_and_nu = stellar_plasma.alpha_line_from_linelist.sort_values("nu")
+        alphas_and_nu = stellar_plasma.alpha_line_from_linelist.sort_values(
+            "nu", kind=SORTING_ALGORITHM
+        )
     else:
-        alphas_and_nu = stellar_plasma.alpha_line.sort_values("nu")
+        alphas_and_nu = stellar_plasma.alpha_line.sort_values(
+            "nu", kind=SORTING_ALGORITHM
+        )
 
     alphas_array = (
         alphas_and_nu[alphas_and_nu.nu.between(tracing_nu_min, tracing_nu_max)]
@@ -454,14 +460,16 @@ def calc_molecular_alpha_line_at_nu(
         return 0, 0, 0
 
     lines = stellar_plasma.molecule_lines_from_linelist
-    lines_sorted = lines.sort_values("nu")
+    lines_sorted = lines.sort_values("nu", kind=SORTING_ALGORITHM)
     lines_sorted_in_range = lines_sorted[
         lines_sorted.nu.between(tracing_nus.min(), tracing_nus.max())
     ]
 
     line_nus = lines_sorted_in_range.nu.to_numpy()
 
-    alphas_and_nu = stellar_plasma.molecule_alpha_line_from_linelist.sort_values("nu")
+    alphas_and_nu = stellar_plasma.molecule_alpha_line_from_linelist.sort_values(
+        "nu", kind=SORTING_ALGORITHM
+    )
 
     alphas_array = (
         alphas_and_nu[alphas_and_nu.nu.between(tracing_nus.min(), tracing_nus.max())]
